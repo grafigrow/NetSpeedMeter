@@ -1,0 +1,20 @@
+# Build artifacts
+dist/
+build/
+*.exe
+*.zip
+*.pdb
+*.tmp
+*.bak
+
+# Visual Studio / IDE
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# User runtime data
+settings.json
+history.json
+current_day.json

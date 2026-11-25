@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetSpeedMeter — Real-Time Taskbar Internet Speed Monitor for Windows 10 & 11</title>
+  <meta name="description" content="Free, open-source, ultra-lightweight (~58 KB) Windows 10 & 11 taskbar internet speed monitor with live download/upload speeds, daily data usage history, and CSV export." />
+  <meta property="og:title" content="NetSpeedMeter — Windows 10 & 11 Taskbar Speed Monitor" />
+  <meta property="og:description" content="Lightweight real-time download/upload speed widget on your taskbar. Zero bloat, zero telemetry, MIT open source." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #0f1014;
+      --surface: #18181e;
+      --surface-2: #202029;
+      --border: #2e2e3b;
+      --text: #eef0f6;
+      --muted: #9aa0b4;
+      --cyan: #00e5ff;
+      --amber: #ff9100;
+      --emerald: #34d399;
+      --blue: #2f6bff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: radial-gradient(circle at 50% -10%, rgba(0,229,255,0.10), transparent 45%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: #fff; }
+    .brand-badge {
+      width: 28px; height: 28px; border-radius: 7px;
+      background: linear-gradient(135deg, #1b2738, #12131a);
+      border: 1px solid rgba(0,229,255,0.35);
+      display: grid; place-items: center; font-size: 13px; color: var(--cyan); font-weight: 800;
+    }
+    .nav-links { display: flex; gap: 22px; align-items: center; font-size: 0.95rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+
+    .hero { text-align: center; padding: 68px 0 46px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.28);
+      color: var(--cyan); padding: 6px 14px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.35rem);
+      line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 18px;
+    }
+    .hero p {
+      max-width: 670px; margin: 0 auto 30px;
+      color: var(--muted); font-size: 1.12rem;
+    }
+
+    .cta-group { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 26px; border-radius: 10px; font-weight: 700; font-size: 1rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #00c8ff, #2f6bff); color: #081018;
+      box-shadow: 0 10px 28px rgba(0, 200, 255, 0.22);
+    }
+    .btn-secondary {
+      background: var(--surface-2); color: #fff; border: 1px solid var(--border);
+    }
+    .sub-meta { color: var(--muted); font-size: 0.88rem; }
+
+    /* Interactive taskbar mockup */
+    .demo-wrap {
+      margin: 42px auto 0; max-width: 760px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; text-align: left;
+      box-shadow: 0 22px 60px rgba(0,0,0,0.55);
+    }
+    .demo-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; font-size: 0.88rem; color: var(--muted);
+    }
+    .layout-toggle {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 0.82rem; font-weight: 600;
+    }
+    .taskbar-sim {
+      background: #14151a; border: 1px solid #2b2d38; border-radius: 10px;
+      height: 54px; padding: 0 16px;
+      display: flex; align-items: center; justify-content: flex-end; gap: 14px;
+    }
+    .widget-sim {
+      background: rgb(24, 24, 28); border: 1px solid rgb(58, 58, 70);
+      border-radius: 6px; padding: 4px 10px; font-weight: 700; font-size: 12px;
+      display: flex; flex-direction: column; justify-content: center; line-height: 1.25;
+      min-width: 104px;
+    }
+    .widget-sim.horiz {
+      flex-direction: row; gap: 14px; align-items: center; height: 28px; min-width: 168px;
+    }
+    .dl { color: var(--cyan); }
+    .ul { color: var(--amber); }
+    .tray-icons { color: var(--muted); font-size: 12px; display: flex; gap: 12px; align-items: center; }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px; margin: 56px 0;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 22px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 0.93rem; color: var(--muted); }
+
+    .steps {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 30px; margin: 40px 0;
+    }
+    .steps h2 { font-size: 1.45rem; margin-bottom: 16px; }
+    .steps ol { padding-left: 20px; color: var(--muted); }
+    .steps li { margin-bottom: 10px; }
+    .steps strong { color: #fff; }
+
+    .note {
+      background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 10px; padding: 16px 20px; margin-top: 20px;
+      font-size: 0.92rem; color: #d5f5e8;
+    }
+    code {
+      background: #101116; border: 1px solid #2a2c38;
+      padding: 2px 7px; border-radius: 5px; font-size: 0.88em; color: var(--cyan);
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 28px 0 42px; text-align: center; color: var(--muted); font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="brand">
+        <div class="brand-badge">⇅</div>
+        <span>NetSpeedMeter</span>
+      </div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#setup">Setup</a>
+        <a href="https://github.com/grafigrow/NetSpeedMeter" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/grafigrow/NetSpeedMeter/releases" target="_blank" rel="noopener">Releases</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="pill">Windows 10 &amp; Windows 11 • Free &amp; Open Source (MIT)</div>
+      <h1>Live Internet Speed Right on Your Windows Taskbar.</h1>
+      <p>
+        Windows 11 removed taskbar network speed meters. NetSpeedMeter brings it back in a tiny ~58 KB native app—no bloat, no ads, zero background telemetry.
+      </p>
+
+      <div class="cta-group">
+        <a id="btn-setup" class="btn btn-primary" href="https://github.com/grafigrow/NetSpeedMeter/releases/latest/download/NetSpeedMeter-v1.1.0-Setup.exe">
+          ⬇ Download Windows Installer (.exe)
+        </a>
+        <a id="btn-portable" class="btn btn-secondary" href="https://github.com/grafigrow/NetSpeedMeter/releases/latest/download/NetSpeedMeter-v1.1.0-Portable-win.zip">
+          📦 Portable ZIP (No Install)
+        </a>
+      </div>
+      <div class="sub-meta">
+        <span id="version-label">v1.1.0</span> • Works on Windows 10 &amp; 11 (PC &amp; Laptop, 64-bit &amp; 32-bit) • No admin rights required
+      </div>
+
+      <div class="demo-wrap">
+        <div class="demo-header">
+          <span>Interactive Taskbar Preview (Live Simulation)</span>
+          <button class="layout-toggle" id="toggle-layout">Switch to Single-Line Horizontal</button>
+        </div>
+        <div class="taskbar-sim">
+          <div class="widget-sim" id="widget-sim">
+            <span class="dl" id="sim-dl">▼ 3.84 MB/s</span>
+            <span class="ul" id="sim-ul">▲ 1.33 MB/s</span>
+          </div>
+          <div class="tray-icons">
+            <span>^</span>
+            <span>📶</span>
+            <span>🔊</span>
+            <span id="sim-clock">12:50 AM</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <h3>⚡ Ultra-Lightweight</h3>
+        <p>Built on Windows' native .NET Framework 4.x. ~58 KB binary with negligible CPU and RAM footprint on laptops and desktops.</p>
+      </div>
+      <div class="card">
+        <h3>🖥 Crisp High-DPI Scaling</h3>
+        <p>Per-Monitor V2 DPI aware. Looks razor-sharp on 100%, 125%, 150%, and 200% laptop displays and external monitors.</p>
+      </div>
+      <div class="card">
+        <h3>📊 Daily History &amp; CSV</h3>
+        <p>Double-click the meter to see daily Download, Upload, Total Bandwidth, and Peak Speeds—exportable to Excel CSV anytime.</p>
+      </div>
+      <div class="card">
+        <h3>🎮 Fullscreen Auto-Hide</h3>
+        <p>Automatically hides during fullscreen games, YouTube, or movies, and reappears the moment you exit fullscreen.</p>
+      </div>
+      <div class="card">
+        <h3>🌙 Midnight Summary Card</h3>
+        <p>Get a sleek dark-mode recap of yesterday's data usage at midnight (or next boot if your PC was off).</p>
+      </div>
+      <div class="card">
+        <h3>🔒 100% Private &amp; Offline</h3>
+        <p>Reads local OS network interface counters only. Zero analytics, zero ads, zero outbound network connections.</p>
+      </div>
+    </section>
+
+    <section id="setup" class="steps">
+      <h2>Quick Setup (Takes 15 Seconds)</h2>
+      <ol>
+        <li><strong>Download</strong> <code>NetSpeedMeter-v1.1.0-Setup.exe</code> (or the Portable ZIP).</li>
+        <li><strong>Run the Installer</strong> — installs to your user profile without requiring Administrator permission.</li>
+        <li><strong>Done!</strong> Drag the widget anywhere, right-click for layout/opacity/adapter options, or double-click for your Daily Usage Report.</li>
+      </ol>
+      <div class="note">
+        <strong>Windows SmartScreen tip:</strong> Because NetSpeedMeter is a free open-source indie tool without a paid EV certificate, Windows may show <em>"Windows protected your PC"</em> on first launch. Click <strong>More info → Run anyway</strong>, or inspect the source code &amp; SHA-256 checksums on <a href="https://github.com/grafigrow/NetSpeedMeter" target="_blank" rel="noopener">GitHub</a>.
+      </div>
+    </section>
+
+    <footer>
+      Built by <a href="https://github.com/grafigrow" target="_blank" rel="noopener">GrafiGrow (Mustafizur Rahman)</a> •
+      <a href="https://github.com/grafigrow/NetSpeedMeter/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> •
+      <a href="https://github.com/grafigrow/NetSpeedMeter/issues" target="_blank" rel="noopener">Report an Issue</a>
+    </footer>
+  </div>
+
+  <script>
+    const widget = document.getElementById('widget-sim');
+    const toggleBtn = document.getElementById('toggle-layout');
+    const dlEl = document.getElementById('sim-dl');
+    const ulEl = document.getElementById('sim-ul');
+    const clockEl = document.getElementById('sim-clock');
+
+    let horiz = false;
+    toggleBtn.addEventListener('click', () => {
+      horiz = !horiz;
+      widget.classList.toggle('horiz', horiz);
+      toggleBtn.textContent = horiz ? 'Switch to Two-Line Stacked' : 'Switch to Single-Line Horizontal';
+    });
+
+    function tickSim() {
+      const dl = (1.2 + Math.random() * 6.4).toFixed(2);
+      const ul = (0.25 + Math.random() * 1.9).toFixed(2);
+      dlEl.textContent = `▼ ${dl} MB/s`;
+      ulEl.textContent = `▲ ${ul} MB/s`;
+      clockEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+    tickSim();
+    setInterval(tickSim, 1000);
+
+    // Dynamically point to latest GitHub release if published
+    fetch('https://api.github.com/repos/grafigrow/NetSpeedMeter/releases/latest')
+      .then(r => r.ok ? r.json() : null)
+      .then(rel => {
+        if (!rel || !rel.assets) return;
+        document.getElementById('version-label').textContent = rel.tag_name;
+        const setup = rel.assets.find(a => /Setup\.exe$/i.test(a.name));
+        const portable = rel.assets.find(a => /Portable.*\.zip$/i.test(a.name));
+        if (setup) document.getElementById('btn-setup').href = setup.browser_download_url;
+        if (portable) document.getElementById('btn-portable').href = portable.browser_download_url;
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

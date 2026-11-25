@@ -1,0 +1,61 @@
+name: Build and Release NetSpeedMeter
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract version
+        id: ver
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF -match '^refs/tags/v(.+)$') {
+            $v = $Matches[1]
+          } else {
+            $v = "1.1.0"
+          }
+          "version=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Build binaries and installer
+        shell: pwsh
+        run: |
+          .\scripts\build.ps1 -Version "${{ steps.ver.outputs.version }}"
+
+      - name: Run automated verification tests
+        shell: pwsh
+        run: |
+          .\scripts\test.ps1
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: NetSpeedMeter-win
+          path: |
+            dist/*.exe
+            dist/*.zip
+            dist/SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/NetSpeedMeter-v${{ steps.ver.outputs.version }}-Setup.exe
+            dist/NetSpeedMeter-v${{ steps.ver.outputs.version }}-Portable-win.zip
+            dist/NetSpeedMeter.exe
+            dist/SHA256SUMS.txt
