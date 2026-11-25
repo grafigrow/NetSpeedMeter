@@ -1,5 +1,7 @@
 # NetSpeedMeter
 
+![NetSpeedMeter Banner](assets/social-banner.png)
+
 **A lightweight, ultra-clean real-time internet speed monitor & daily bandwidth tracker for Windows 10 and Windows 11.**
 
 [![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4?style=flat-square&logo=windows)](https://github.com/grafigrow/NetSpeedMeter/releases)

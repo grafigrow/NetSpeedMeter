@@ -106,7 +106,9 @@ Use these ready-to-publish assets to promote **NetSpeedMeter** across communitie
 
 ## 6. High-Leverage Free Directories (Where Windows Users Discover Tools)
 Submit your GitHub & Landing Page link to these high-traffic free software directories:
-1. **Microsoft WinGet (`microsoft/winget-pkgs`)** — Once the GitHub Release is live, submit a manifest so anyone can install with `winget install GrafiGrow.NetSpeedMeter`!
-2. **AlternativeTo** (`alternativeto.net`) — List as a free open-source alternative to *NetSpeedMonitor* and *TrafficMonitor*.
-3. **MajorGeeks / Softpedia / SnapFiles** — Submit the Setup `.exe` + Portable `.zip` release URLs.
-4. **Awesome Windows Lists on GitHub** — Open PRs to curated `awesome-windows` lists.
+1. **Microsoft WinGet (`microsoft/winget-pkgs`)** — Validated manifests are already ready in `winget/g/GrafiGrow/NetSpeedMeter/1.1.0/`! Once submitted, anyone can install with `winget install GrafiGrow.NetSpeedMeter`.
+   - Fork `https://github.com/microsoft/winget-pkgs`, copy `winget/g/GrafiGrow/NetSpeedMeter/1.1.0/` into `manifests/g/GrafiGrow/NetSpeedMeter/1.1.0/`, and open a Pull Request.
+2. **GitHub Social Preview Image** — In your GitHub repo (`Settings → General → Social preview`), upload `assets/social-banner.png` (1280×640) so links shared on Reddit, X, Discord, and LinkedIn show a rich banner card.
+3. **AlternativeTo** (`alternativeto.net`) — List as a free open-source alternative to *NetSpeedMonitor* and *TrafficMonitor*.
+4. **MajorGeeks / Softpedia / SnapFiles** — Submit the Setup `.exe` + Portable `.zip` release URLs.
+5. **Awesome Windows Lists on GitHub** — Open PRs to curated `awesome-windows` lists.

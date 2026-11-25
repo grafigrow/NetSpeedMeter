@@ -3,11 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NetSpeedMeter — Real-Time Taskbar Internet Speed Monitor for Windows 10 & 11</title>
-  <meta name="description" content="Free, open-source, ultra-lightweight (~58 KB) Windows 10 & 11 taskbar internet speed monitor with live download/upload speeds, daily data usage history, and CSV export." />
-  <meta property="og:title" content="NetSpeedMeter — Windows 10 & 11 Taskbar Speed Monitor" />
+  <title>NetSpeedMeter — Real-Time Taskbar Internet Speed Monitor for Windows 10 &amp; 11</title>
+  <meta name="description" content="Free, open-source, ultra-lightweight (~58 KB) Windows 10 &amp; 11 taskbar internet speed monitor with live download/upload speeds, daily data usage history, and CSV export." />
+  <meta name="keywords" content="windows 11 taskbar internet speed, network speed monitor windows 10, netspeedmeter, bandwidth monitor windows 11, taskbar speed meter, free network monitor" />
+  <link rel="canonical" href="https://grafigrow.github.io/NetSpeedMeter/" />
+  <link rel="icon" href="favicon.ico" />
+  <meta property="og:title" content="NetSpeedMeter — Windows 10 &amp; 11 Taskbar Speed Monitor" />
   <meta property="og:description" content="Lightweight real-time download/upload speed widget on your taskbar. Zero bloat, zero telemetry, MIT open source." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://grafigrow.github.io/NetSpeedMeter/" />
+  <meta property="og:image" content="https://grafigrow.github.io/NetSpeedMeter/social-banner.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NetSpeedMeter — Windows 10 &amp; 11 Taskbar Speed Monitor" />
+  <meta name="twitter:description" content="Tiny 58 KB real-time internet speed monitor for Windows 10 &amp; 11 taskbars. Daily usage reports &amp; CSV export." />
+  <meta name="twitter:image" content="https://grafigrow.github.io/NetSpeedMeter/social-banner.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NetSpeedMeter",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "UtilitiesApplication",
+    "softwareVersion": "1.1.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://grafigrow.github.io/NetSpeedMeter/",
+    "downloadUrl": "https://github.com/grafigrow/NetSpeedMeter/releases/latest/download/NetSpeedMeter-v1.1.0-Setup.exe",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Mustafizur Rahman"
+    }
+  }
+  </script>
   <style>
     :root {
       --bg: #0f1014;
@@ -239,6 +272,24 @@
       <div class="note">
         <strong>Windows SmartScreen tip:</strong> Because NetSpeedMeter is a free open-source indie tool without a paid EV certificate, Windows may show <em>"Windows protected your PC"</em> on first launch. Click <strong>More info → Run anyway</strong>, or inspect the source code &amp; SHA-256 checksums on <a href="https://github.com/grafigrow/NetSpeedMeter" target="_blank" rel="noopener">GitHub</a>.
       </div>
+    </section>
+
+    <section id="faq" class="steps">
+      <h2>Frequently Asked Questions</h2>
+      <ol style="list-style: none; padding-left: 0;">
+        <li style="margin-bottom: 14px;">
+          <strong>How do I show internet speed on the Windows 11 taskbar?</strong><br />
+          Windows 11 removed classic taskbar network toolbars. Installing NetSpeedMeter places a lightweight, always-on-top live Download/Upload speed widget right beside your system tray.
+        </li>
+        <li style="margin-bottom: 14px;">
+          <strong>Does it work on laptops with 125% or 150% display scaling?</strong><br />
+          Yes. NetSpeedMeter is Per-Monitor High-DPI aware, guards against bogus spikes when a laptop wakes from sleep, and scales cleanly between laptop screens and external monitors.
+        </li>
+        <li>
+          <strong>Does NetSpeedMeter collect any data or require admin rights?</strong><br />
+          No. It runs per-user with zero admin prompts, makes zero network requests of its own, and stores your daily history locally in <code>%LocalAppData%\NetSpeedMeter</code>.
+        </li>
+      </ol>
     </section>
 
     <footer>
