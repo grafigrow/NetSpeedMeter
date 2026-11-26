@@ -97,6 +97,13 @@ To run the automated test suite:
 
 ---
 
+## Companion Tool
+
+Want to monitor **CPU %, RAM % & Disk %** right next to your network speeds?  
+Check out **[SysMeter](https://github.com/grafigrow/SysMeter)** — built with the same ~58 KB zero-dependency architecture by GrafiGrow.
+
+---
+
 ## Contributing
 
 Contributions, bug reports, and feature ideas are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md).
