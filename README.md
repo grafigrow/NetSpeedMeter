@@ -8,7 +8,8 @@
 [![.NET Framework 4.x](https://img.shields.io/badge/.NET%20Framework-4.x%20Built--in-512BD4?style=flat-square)](https://github.com/grafigrow/NetSpeedMeter)
 [![License: MIT](https://img.shields.io/badge/License-MIT-34D399?style=flat-square)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/grafigrow/NetSpeedMeter?style=flat-square&color=00E5FF)](https://github.com/grafigrow/NetSpeedMeter/releases)
-[![Downloads](https://img.shields.io/github/downloads/grafigrow/NetSpeedMeter/total?style=flat-square&color=22c55e&logo=github)](https://github.com/grafigrow/NetSpeedMeter/releases)
+[![Gumroad](https://img.shields.io/badge/Gumroad-Download%20%26%20Support-FF90E8?style=flat-square&logo=gumroad&logoColor=black)](https://fizzy45.gumroad.com/l/xbsbnb)
+[![itch.io](https://img.shields.io/badge/itch.io-Get%20on%20itch.io-FA5C5C?style=flat-square&logo=itchdotio&logoColor=white)](https://grafigrow.itch.io/netspeedmeter-windows-10-11-taskbar-internet-speed-monitor)
 
 > **Zero bloat. Zero dependencies. ~55 KB binary.**  
 > NetSpeedMeter sits right on your Windows 10/11 taskbar (or anywhere on screen) showing live Download & Upload speeds, tracking daily data usage, and generating automatic midnight summaries with CSV export.
@@ -38,18 +39,12 @@ Windows 11 removed native taskbar network speed toolbars — and most third-part
 
 ## Download & Setup (Windows 10 / 11)
 
-### Option 1: Windows Installer (Recommended)
-1. Download **`NetSpeedMeter-v1.1.0-Setup.exe`** from the [Latest Release](https://github.com/grafigrow/NetSpeedMeter/releases/latest).
-2. Double-click the installer (no Administrator privileges required).
-3. Choose whether to create a Desktop icon and launch automatically with Windows.
-4. Done! The speed widget will appear on your taskbar immediately.
-
-> *Note on Windows SmartScreen:* Because NetSpeedMeter is an independent open-source app without a paid EV code-signing certificate, Windows SmartScreen may show *"Windows protected your PC"* on first run. Click **More info → Run anyway**, or verify the SHA-256 hash against `SHA256SUMS.txt` in the release assets (or build from source yourself in 1 second).
-
-### Option 2: Portable ZIP (No Install Required)
-1. Download **`NetSpeedMeter-v1.1.0-Portable-win.zip`** from the [Latest Release](https://github.com/grafigrow/NetSpeedMeter/releases/latest).
-2. Extract anywhere (e.g. `D:\Tools\NetSpeedMeter` or a USB drive).
-3. Run **`NetSpeedMeter.exe`**.
+| Option | Best For | Link |
+| :--- | :--- | :--- |
+| **Gumroad Store** | Fast download & Support developer ($0+ Pay What You Want) | [Get on Gumroad](https://fizzy45.gumroad.com/l/xbsbnb) |
+| **itch.io Store** | Indie tools catalog & Community ($0+ or Donate) | [Get on itch.io](https://grafigrow.itch.io/netspeedmeter-windows-10-11-taskbar-internet-speed-monitor) |
+| **Windows Installer (`.exe`)** | Most users (Desktop shortcut, Start with Windows, clean uninstaller) | [Download Setup.exe](https://github.com/grafigrow/NetSpeedMeter/releases/latest) |
+| **Portable ZIP (`.zip`)** | USB drives / standalone zero install | [Download Portable ZIP](https://github.com/grafigrow/NetSpeedMeter/releases/latest) |
 
 ---
 
