@@ -212,7 +212,7 @@
         </a>
       </div>
       <div class="sub-meta">
-        <span id="version-label">v1.1.0</span> • Works on Windows 10 &amp; 11 (PC &amp; Laptop, 64-bit &amp; 32-bit) • No admin rights required
+        <span id="version-label">v1.1.0</span> • <span id="download-stat">10+ downloads</span> • Works on Windows 10 &amp; 11 (PC &amp; Laptop, 64-bit &amp; 32-bit) • No admin rights required
       </div>
 
       <div class="demo-wrap">
@@ -329,6 +329,10 @@
       .then(rel => {
         if (!rel || !rel.assets) return;
         document.getElementById('version-label').textContent = rel.tag_name;
+        const totalDl = rel.assets.reduce((sum, a) => sum + (a.download_count || 0), 0);
+        if (totalDl > 0) {
+          document.getElementById('download-stat').textContent = `🚀 ${totalDl} downloads`;
+        }
         const setup = rel.assets.find(a => /Setup\.exe$/i.test(a.name));
         const portable = rel.assets.find(a => /Portable.*\.zip$/i.test(a.name));
         if (setup) document.getElementById('btn-setup').href = setup.browser_download_url;

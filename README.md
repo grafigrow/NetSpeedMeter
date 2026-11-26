@@ -8,6 +8,7 @@
 [![.NET Framework 4.x](https://img.shields.io/badge/.NET%20Framework-4.x%20Built--in-512BD4?style=flat-square)](https://github.com/grafigrow/NetSpeedMeter)
 [![License: MIT](https://img.shields.io/badge/License-MIT-34D399?style=flat-square)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/grafigrow/NetSpeedMeter?style=flat-square&color=00E5FF)](https://github.com/grafigrow/NetSpeedMeter/releases)
+[![Downloads](https://img.shields.io/github/downloads/grafigrow/NetSpeedMeter/total?style=flat-square&color=22c55e&logo=github)](https://github.com/grafigrow/NetSpeedMeter/releases)
 
 > **Zero bloat. Zero dependencies. ~55 KB binary.**  
 > NetSpeedMeter sits right on your Windows 10/11 taskbar (or anywhere on screen) showing live Download & Upload speeds, tracking daily data usage, and generating automatic midnight summaries with CSV export.
